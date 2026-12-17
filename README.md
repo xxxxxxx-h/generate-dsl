@@ -168,6 +168,10 @@ The validator can also be used as a standalone npm package: the `templates/` dir
 - **Version tracking requires maintenance**: after a Dify upgrade, the user states the target version and exports a workflow sample from the target instance; invoke the `skill-maintenance` sub-skill (delegable to an agent) to follow the "Version Upgrade Procedure" in `references/version-deltas.md` and update templates, validator and docs.
 - **All example data is fictional**: scenarios, dictionaries, place names, and IDs in `examples/` and `templates/` are sanitized or fictional, used only to demonstrate the skill workflow.
 
+## Ideas & Contact
+
+Issues, PRs and new ideas are all welcome. Whether it is a bug report, an adaptation for a newer Dify version, a new stage or data-enrichment idea, or a real workflow this skill helped you build — open an Issue/Discussion here, or just email me directly: **2064640013@qq.com**. Happy to exchange ideas and improve the skill together.
+
 ## License
 
 [MIT](./LICENSE)
