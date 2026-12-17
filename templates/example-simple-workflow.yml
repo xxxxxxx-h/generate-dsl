@@ -1,0 +1,388 @@
+app:
+  description: 一个简单的「问题分类 → 知识检索 → LLM 回答」Chatflow 示例（v0.7.0+ 可导入格式）
+  icon: 🤖
+  icon_background: '#FFE1E1'
+  icon_type: emoji
+  mode: advanced-chat
+  name: simple-rag-chatflow
+  use_icon_as_answer_icon: false
+dependencies: []
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    opening_statement: 你好，我是智能助手。请问有什么可以帮您？
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions:
+      - 介绍一下你们的产品
+      - 如何联系客服
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    # start → classifier
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: start
+        targetType: question-classifier
+      id: '1723619551968-source-1723619551969-target'
+      source: '1723619551968'
+      sourceHandle: source
+      target: '1723619551969'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # classifier.query → retriever（业务问题分支）
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: question-classifier
+        targetType: knowledge-retrieval
+      id: '1723619551969-query-1723619551970-target'
+      source: '1723619551969'
+      sourceHandle: query
+      target: '1723619551970'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # classifier.chitchat → chitchat_answer（闲聊分支）
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: question-classifier
+        targetType: llm
+      id: '1723619551969-chitchat-1723619551971-target'
+      source: '1723619551969'
+      sourceHandle: chitchat
+      target: '1723619551971'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # retriever → llm_answer
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: knowledge-retrieval
+        targetType: llm
+      id: '1723619551970-source-1723619551972-target'
+      source: '1723619551970'
+      sourceHandle: source
+      target: '1723619551972'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # llm_answer → aggregator
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: llm
+        targetType: variable-aggregator
+      id: '1723619551972-source-1723619551973-target'
+      source: '1723619551972'
+      sourceHandle: source
+      target: '1723619551973'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # chitchat_answer → aggregator
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: llm
+        targetType: variable-aggregator
+      id: '1723619551971-source-1723619551973-target'
+      source: '1723619551971'
+      sourceHandle: source
+      target: '1723619551973'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    # aggregator → end
+    - data:
+        isInIteration: false
+        iteration_id: null
+        sourceType: variable-aggregator
+        targetType: end
+      id: '1723619551973-source-1723619551974-target'
+      source: '1723619551973'
+      sourceHandle: source
+      target: '1723619551974'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+
+    nodes:
+    # 入口节点
+    - data:
+        desc: 用户输入入口
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - label: 用户问题
+          max_length: 2000
+          options: []
+          required: true
+          type: text-input
+          variable: query
+      height: 90
+      id: '1723619551968'
+      position:
+        x: 80
+        y: 200
+      positionAbsolute:
+        x: 80
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # 问题分类
+    - data:
+        categories:
+        - description: 闲聊、问候、与业务无关
+          name: chitchat
+        - description: 业务相关、需要查询信息
+          name: query
+        desc: 区分业务问题与闲聊
+        instruction: |
+          根据用户输入判断属于「业务问题」还是「闲聊」。
+          业务问题：用户希望查询具体信息。
+          闲聊：问候、寒暄、与业务无关的对话。
+        model:
+          completion_params:
+            temperature: 0
+          mode: chat
+          name: gpt-4
+          provider: openai
+        query_variable_selector:
+        - sys
+        - query
+        selected: false
+        title: 问题分类
+        type: question-classifier
+      height: 90
+      id: '1723619551969'
+      position:
+        x: 380
+        y: 200
+      positionAbsolute:
+        x: 380
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # 知识检索
+    - data:
+        dataset_ids:
+        - <your_dataset_id>
+        desc: 从知识库中检索相关片段
+        multiple_retrieval_config:
+          reranking_enable: true
+          reranking_model:
+            name: rerank-english-v2.0
+            provider: cohere
+          score_threshold: 0.5
+          top_k: 5
+        query_variable_selector:
+        - sys
+        - query
+        retrieval_mode: multiple
+        selected: false
+        title: 知识检索
+        type: knowledge-retrieval
+      height: 90
+      id: '1723619551970'
+      position:
+        x: 680
+        y: 80
+      positionAbsolute:
+        x: 680
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # 闲聊回答
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        desc: 对闲聊类问题直接生成回应
+        model:
+          completion_params:
+            max_tokens: 500
+            temperature: 0.7
+          mode: chat
+          name: gpt-4
+          provider: openai
+        prompt_template:
+        - id: 3c7e4a05-8b9c-4d1e-bf7a-1c2d3e4f5a6b
+          role: system
+          text: |
+            你是一个友好、有礼貌的助手，擅长闲聊和问候。
+        - id: 4d8f5b16-9c0d-4e2f-c08b-2d3e4f5a6b7c
+          role: user
+          text: |
+            {{#sys.query#}}
+        reasoning_format: separated
+        selected: false
+        structured_output_enabled: false
+        title: 闲聊回答
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 98
+      id: '1723619551971'
+      position:
+        x: 980
+        y: 320
+      positionAbsolute:
+        x: 980
+        y: 320
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # LLM 生成回答
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1723619551970'
+          - result
+        desc: 基于检索结果生成最终回答
+        model:
+          completion_params:
+            max_tokens: 1000
+            temperature: 0.3
+          mode: chat
+          name: gpt-4
+          provider: openai
+        prompt_template:
+        - id: 5e9a6c27-0d1e-4f3a-d19c-3e4f5a6b7c8d
+          role: system
+          text: |-
+            你是一名严谨的客服知识助手，专注于基于公司产品文档回答用户问题。
+            你不回答与产品无关的问题，也不进行任何创作。
+            输出要求：
+            - 使用 Markdown 格式
+            - 条理清晰，必要时使用列表
+            - 必须引用检索到的文档片段
+            约束与边界：
+            - 不知道时直接说「抱歉，我没有找到相关信息」，绝不编造
+            - 绝不输出与产品无关的内容
+        - id: 6f0b7d38-1e2f-4a4b-e20d-4f5a6b7c8d9e
+          role: user
+          text: |-
+            上下文：{{#1723619551970.result#}}
+            问题：{{#sys.query#}}
+        reasoning_format: separated
+        selected: false
+        structured_output_enabled: false
+        title: LLM 生成回答
+        type: llm
+        variables: []
+        vision:
+          enabled: false
+      height: 98
+      id: '1723619551972'
+      position:
+        x: 980
+        y: 80
+      positionAbsolute:
+        x: 980
+        y: 80
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # 变量聚合器
+    - data:
+        desc: 汇聚两路回答
+        output_type: string
+        selected: false
+        title: 变量聚合
+        type: variable-aggregator
+        variables:
+        - - '1723619551972'
+          - text
+        - - '1723619551971'
+          - text
+      height: 139
+      id: '1723619551973'
+      position:
+        x: 1280
+        y: 200
+      positionAbsolute:
+        x: 1280
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    # 结束节点
+    - data:
+        desc: 工作流出口
+        outputs:
+        - value_selector:
+          - '1723619551973'
+          - output
+          value_type: string
+          variable: answer
+        selected: false
+        title: 结束
+        type: end
+      height: 90
+      id: '1723619551974'
+      position:
+        x: 1580
+        y: 200
+      positionAbsolute:
+        x: 1580
+        y: 200
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 244
+
+    viewport:
+      x: 0
+      y: 0
+      zoom: 1
+  hello_message: 你好，请输入您的问题。
+  rag_pipeline_variables: []

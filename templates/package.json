@@ -1,0 +1,34 @@
+{
+  "name": "dify-dsl-validator",
+  "version": "1.0.0",
+  "description": "Dify DSL 静态自检校验脚本（JavaScript 版），用于在导入 Dify 前发现语法、连接与已知字段约束问题。",
+  "main": "validate_dsl.js",
+  "bin": {
+    "dify-dsl-validate": "./validate_dsl.js"
+  },
+  "files": [
+    "validate_dsl.js",
+    "make_note_node.js",
+    "example-simple-workflow.yml",
+    "README.md"
+  ],
+  "scripts": {
+    "validate": "node validate_dsl.js",
+    "test": "node validate_dsl.js example-simple-workflow.yml",
+    "note": "node make_note_node.js"
+  },
+  "engines": {
+    "node": ">=14"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "keywords": [
+    "dify",
+    "dsl",
+    "yaml",
+    "validator",
+    "workflow"
+  ],
+  "license": "MIT"
+}
