@@ -170,3 +170,5 @@ npm run test
 ## 许可证
 
 [MIT](./LICENSE)
+
+商用、再分发或二次发布时，请保留 `LICENSE` 与版权声明，并注明出处：https://github.com/xxxxxxx-h/generate-dsl

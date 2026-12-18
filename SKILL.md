@@ -233,3 +233,5 @@ flowchart TD
 - 版本适配 / 技能更新子技能：[skill-maintenance/SKILL.md](./skill-maintenance/SKILL.md)
 - 内容补充子技能：[content-enrichment/SKILL.md](./content-enrichment/SKILL.md)
 - 全流程实录（虚构脱敏示例）：[examples/全流程示例-售后工单智能标注.md](./examples/全流程示例-售后工单智能标注.md)
+
+> 许可证：[MIT](./LICENSE)；商用、再分发或二次发布请注明出处：https://github.com/xxxxxxx-h/generate-dsl

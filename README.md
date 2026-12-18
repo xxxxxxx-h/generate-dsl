@@ -175,3 +175,5 @@ Issues, PRs and new ideas are all welcome. Whether it is a bug report, an adapta
 ## License
 
 [MIT](./LICENSE)
+
+Commercial use, redistribution, or republishing must retain `LICENSE` and the copyright notice, and attribute the source: https://github.com/xxxxxxx-h/generate-dsl
