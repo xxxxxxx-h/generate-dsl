@@ -1,2 +1,7 @@
 node_modules/
 dsl_output/
+
+# local agent / tooling data (never part of the published skill)
+.workbuddy/
+.agents/
+skills-lock.json
