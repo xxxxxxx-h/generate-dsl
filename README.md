@@ -1,12 +1,16 @@
 # generate-dsl — Dify DSL Generation Skill
 
+[![validate-dsl](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml/badge.svg)](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Dify baseline](https://img.shields.io/badge/Dify-1.16.1%20verified-blue)](./references/version-deltas.md)
+
 **Languages:** English | [简体中文](./README.zh-CN.md)
 
 An agent skill that systematically turns business requirements into import-ready Dify Workflow DSL (YAML) files.
 Design-first, generate-later: interactive design docs are written to disk, the user approves each stage, and only then is the final DSL generated. Dify's field-level hard constraints are also encoded in an executable self-check validator.
 
 > Primary entry point: [SKILL.md](./SKILL.md)
-> Directory name: `generate_dsl` · Skill name (frontmatter `name`): `generate-dsl`
+> Directory name = skill name: `generate-dsl` (frontmatter `name` must match the directory name)
 
 > Note: The skill instructions and reference docs are currently written in Simplified Chinese. This README provides an English overview.
 
@@ -15,7 +19,7 @@ Design-first, generate-later: interactive design docs are written to disk, the u
 | Target Dify | DSL schema | Status | Notes |
 | --- | --- | --- | --- |
 | **1.16.1** | `0.7.0` | ✅ **Verified baseline** | Field structure based on Dify 1.16.1 source and real exports; bundled example passes `validate_dsl.js` with 0 errors / 0 warnings |
-| 1.17.x | `0.7.0` | ⚠️ **Unverified / pending** | Field changes are possible: export a workflow from your target instance, align against `references/version-deltas.md`, then run `validate_dsl.js` |
+| 1.17 – 1.21 (latest community release: **1.21.0**, 2026-12-11) | `0.7.0` expected | ⚠️ **Unverified / pending** | Field changes are possible: export a workflow from your target instance, align against `references/version-deltas.md`, then run `validate_dsl.js`. The baseline is only promoted after a real import regression on that version |
 | ≤ 1.15.x | < 0.7.0 | ⚠️ Needs downgrade | Export a sample from your target instance to align the fields first; do not use the default templates as-is |
 
 Field-level constraints live in [dify-dsl-compatibility.md](./dify-dsl-compatibility.md).
@@ -32,21 +36,27 @@ Field-level constraints live in [dify-dsl-compatibility.md](./dify-dsl-compatibi
 
 ## Installation (Cross-Agent)
 
-This is a file-based skill (Markdown + Node.js scripts) with no platform-specific runtime. Copy the skill directory into the skills folder of your agent:
+One-liner via the [skills.sh](https://skills.sh) registry (installs into your agent's skills directory):
+
+```bash
+npx skills add xxxxxxx-h/generate-dsl
+```
+
+Or install manually: this is a file-based skill (Markdown + Node.js scripts) with no platform-specific runtime. Copy the skill directory into the skills folder of your agent, keeping the directory name `generate-dsl`:
 
 | Agent | Install location (project / user) |
 | --- | --- |
-| CodeBuddy | `<project>/.codebuddy/skills/generate_dsl/` or `~/.codebuddy/skills/generate_dsl/` |
-| Claude Code | `<project>/.claude/skills/generate_dsl/` or `~/.claude/skills/generate_dsl/` |
-| Cursor | `<project>/.cursor/skills/generate_dsl/` or `~/.cursor/skills/generate_dsl/` |
+| CodeBuddy | `<project>/.codebuddy/skills/generate-dsl/` or `~/.codebuddy/skills/generate-dsl/` |
+| Claude Code | `<project>/.claude/skills/generate-dsl/` or `~/.claude/skills/generate-dsl/` |
+| Cursor | `<project>/.cursor/skills/generate-dsl/` or `~/.cursor/skills/generate-dsl/` |
 | Codex / others | Put it in the skills directory expected by your agent (keep internal relative paths unchanged) |
 
-> In the commands below, `<skill_dir>` is the `generate_dsl` skill directory (the directory containing this README).
+> In the commands below, `<skill_dir>` is the `generate-dsl` skill directory (the directory containing this README).
 
 ## Repository Layout
 
 ```
-generate_dsl/
+generate-dsl/
 ├── SKILL.md                              # Main entry (9-stage flow + Iron Gate + Lite mode + output layout)
 ├── README.md                             # English README (this file)
 ├── README.zh-CN.md                       # Chinese README
@@ -176,4 +186,4 @@ Issues, PRs and new ideas are all welcome. Whether it is a bug report, an adapta
 
 [MIT](./LICENSE)
 
-Commercial use, redistribution, or republishing must retain `LICENSE` and the copyright notice, and attribute the source: https://github.com/xxxxxxx-h/generate-dsl
+The only license requirement is to retain `LICENSE` and the copyright notice (standard MIT). Beyond that, attribution is a community courtesy, not a license condition: if you reuse or republish this skill commercially, a link back to https://github.com/xxxxxxx-h/generate-dsl is appreciated. See [NOTICE](./NOTICE).

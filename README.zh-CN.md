@@ -1,19 +1,23 @@
 # generate-dsl — Dify DSL 生成技能
 
+[![validate-dsl](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml/badge.svg)](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Dify baseline](https://img.shields.io/badge/Dify-1.16.1%20verified-blue)](./references/version-deltas.md)
+
 **语言 / Languages：** [English](./README.md) | 简体中文
 
 把业务需求系统化地转换为**可直接导入 Dify 的 Workflow DSL（YAML）**。
 核心思路：**先设计，后生成** —— 先落盘设计文档，用户确认后再生成最终 DSL；同时把 Dify 的字段级硬约束固化成可执行的自检校验器。
 
 > 主入口：[SKILL.md](./SKILL.md)
-> 目录名：`generate_dsl`，技能名（frontmatter `name`）：`generate-dsl`
+> 目录名 = 技能名：`generate-dsl`（frontmatter `name` 必须与目录名一致）
 
 ## 版本锚定与支持矩阵
 
 | 目标 Dify | DSL schema | 状态 | 说明 |
 | --- | --- | --- | --- |
 | **1.16.1** | `0.7.0` | ✅ **已验证基线** | 字段结构来自 Dify 1.16.1 源码与导出样例；内置示例 `validate_dsl.js` 0 error / 0 warning |
-| 1.17.x | `0.7.0` | ⚠️ **未验证 / 待跟进** | 字段可能变化：使用前先从目标实例导出一份工作流，对照 `references/version-deltas.md` 校准，再跑 `validate_dsl.js` |
+| 1.17 – 1.21（社区最新 **1.21.0**，2026-12-11） | 预计仍为 `0.7.0` | ⚠️ **未验证 / 待跟进** | 字段可能变化：使用前先从目标实例导出一份工作流，对照 `references/version-deltas.md` 校准，再跑 `validate_dsl.js`；只有在该版本完成真实导入回归后才会升级为已验证基线 |
 | ≤ 1.15.x | < 0.7.0 | ⚠️ 需降级 | 先导出目标实例样例对齐字段，不应直接使用本技能默认模板 |
 
 字段级硬约束见 [dify-dsl-compatibility.md](./dify-dsl-compatibility.md)。
@@ -30,21 +34,27 @@
 
 ## 安装（跨 Agent）
 
-本技能是纯文件型 skill（Markdown + Node.js 脚本），不依赖特定 Agent 平台。把技能目录复制到对应 Agent 的 skills 目录即可：
+方式一：通过 [skills.sh](https://skills.sh) 注册表一行命令安装（自动放入对应 Agent 的 skills 目录）：
+
+```bash
+npx skills add xxxxxxx-h/generate-dsl
+```
+
+方式二：手动安装。本技能是纯文件型 skill（Markdown + Node.js 脚本），不依赖特定 Agent 平台。把技能目录复制到对应 Agent 的 skills 目录即可，目录名保持 `generate-dsl`：
 
 | Agent | 安装位置（项目级 / 用户级） |
 | --- | --- |
-| CodeBuddy | `<项目>/.codebuddy/skills/generate_dsl/` 或 `~/.codebuddy/skills/generate_dsl/` |
-| Claude Code | `<项目>/.claude/skills/generate_dsl/` 或 `~/.claude/skills/generate_dsl/` |
-| Cursor | `<项目>/.cursor/skills/generate_dsl/` 或 `~/.cursor/skills/generate_dsl/` |
+| CodeBuddy | `<项目>/.codebuddy/skills/generate-dsl/` 或 `~/.codebuddy/skills/generate-dsl/` |
+| Claude Code | `<项目>/.claude/skills/generate-dsl/` 或 `~/.claude/skills/generate-dsl/` |
+| Cursor | `<项目>/.cursor/skills/generate-dsl/` 或 `~/.cursor/skills/generate-dsl/` |
 | Codex / 其他 | 放入 Agent 约定的 skills 目录（保持目录内相对路径不变） |
 
-> 下文命令中的 `<skill_dir>` 指 `generate_dsl` 技能目录（即本 README 所在目录）。
+> 下文命令中的 `<skill_dir>` 指 `generate-dsl` 技能目录（即本 README 所在目录）。
 
 ## 目录结构
 
 ```
-generate_dsl/
+generate-dsl/
 ├── SKILL.md                              # 主入口（9 阶段流程 + Iron Gate + 快速模式 + 目录约定）
 ├── README.md                             # 英文 README
 ├── README.zh-CN.md                       # 中文 README（本文件）
@@ -171,4 +181,4 @@ npm run test
 
 [MIT](./LICENSE)
 
-商用、再分发或二次发布时，请保留 `LICENSE` 与版权声明，并注明出处：https://github.com/xxxxxxx-h/generate-dsl
+许可证的唯一要求是保留 `LICENSE` 与版权声明（标准 MIT）。除此之外，注明出处属于社区倡议而非许可附加条件：商用、再分发或二次发布时，欢迎附上出处链接 https://github.com/xxxxxxx-h/generate-dsl 。详见 [NOTICE](./NOTICE)。

@@ -2,21 +2,41 @@ name: validate-dsl
 
 on:
   push:
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-dsl-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [18, 20]
+        node-version: [20, 22]
+    # This repository uses the SHA-256 object format. Older checkout actions
+    # initialise a SHA-1 repo and then fail with "couldn't find remote ref".
+    # checkout >= v6 detects the object format; GIT_DEFAULT_HASH also keeps
+    # fallback paths on the right algorithm.
+    env:
+      GIT_DEFAULT_HASH: sha256
     defaults:
       run:
         working-directory: templates
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node-version }}
+          cache: npm
+          cache-dependency-path: templates/package-lock.json
       - run: npm ci
       - run: npm test

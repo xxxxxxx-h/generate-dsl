@@ -149,7 +149,7 @@ workflow:
 - 生成方式（不要手写 Lexical JSON）：
 
 ```bash
-# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate_dsl 技能目录）
+# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate-dsl 技能目录）
 cd <skill_dir>/templates
 
 # 从文本文件生成注释节点，追加到 DSL 并同步改写 app.description

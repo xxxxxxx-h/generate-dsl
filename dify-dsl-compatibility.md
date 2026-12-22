@@ -568,7 +568,7 @@ Dify 以 **`main(**inputs)`** 方式把 `data.variables[*].variable` 作为关�
 - 注释节点顶层 `type: custom-note`，`data.type` 为空字符串；`data.text` 必须是合法 Lexical JSON（`root.children` 为段落数组），**不要手写**，使用脚本生成：
 
 ```bash
-# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate_dsl 技能目录）
+# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate-dsl 技能目录）
 cd <skill_dir>/templates
 
 # 生成片段（自行粘贴）

@@ -23,7 +23,7 @@ description: Use when the user specifies a target Dify version that differs from
 | 目标 Dify 版本 | **必须由用户明确说明版本号**（如 `1.17.0`），不得推测 |
 | 目标版本导出样例 | 从该版本实例导出的 1~N 份工作流 YAML，覆盖常用节点（`start` / `llm` / `code` / `if-else` / `iteration` / `http-request` / `trigger-*` / `end` 等） |
 | 可选材料 | 该版本发布说明、源码链接、用户的问题报错 |
-| 技能目录 | `generate_dsl` 技能目录路径（含 `SKILL.md`、`templates/`、`references/`） |
+| 技能目录 | `generate-dsl` 技能目录路径（含 `SKILL.md`、`templates/`、`references/`） |
 
 **硬前置**：
 

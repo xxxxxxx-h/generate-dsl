@@ -786,7 +786,7 @@
 `data.text` 是 Lexical 富文本 JSON（`root.children[]` 为段落数组），**不要手写**，使用脚本生成（自动按标点折行、计算高度、追加到 nodes 末尾并同步 `app.description`）：
 
 ```bash
-# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate_dsl 技能目录）
+# 在技能目录的 templates/ 下执行（<skill_dir> 指 generate-dsl 技能目录）
 cd <skill_dir>/templates
 
 # ① 生成片段

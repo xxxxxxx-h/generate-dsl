@@ -234,4 +234,4 @@ flowchart TD
 - 内容补充子技能：[content-enrichment/SKILL.md](./content-enrichment/SKILL.md)
 - 全流程实录（虚构脱敏示例）：[examples/全流程示例-售后工单智能标注.md](./examples/全流程示例-售后工单智能标注.md)
 
-> 许可证：[MIT](./LICENSE)；商用、再分发或二次发布请注明出处：https://github.com/xxxxxxx-h/generate-dsl
+> 许可证：[MIT](./LICENSE)（保留 LICENSE 与版权声明即可）；商用或二次发布时欢迎注明出处：https://github.com/xxxxxxx-h/generate-dsl （社区倡议，非许可附加条件，详见 [NOTICE](./NOTICE)）
