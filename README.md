@@ -3,6 +3,7 @@
 [![validate-dsl](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml/badge.svg)](https://github.com/xxxxxxx-h/generate-dsl/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Dify baseline](https://img.shields.io/badge/Dify-1.16.1%20verified-blue)](./references/version-deltas.md)
+[![skills.sh](https://img.shields.io/badge/skills.sh-generate--dsl-8A2BE2)](https://skills.sh/xxxxxxx-h/generate-dsl)
 
 **Languages:** English | [简体中文](./README.zh-CN.md)
 
